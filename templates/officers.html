@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CITYGUARD AI | Officer Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h2>CITYGUARD <span>AI</span></h2>
+    <nav>
+        <a href="/">Citizen Portal</a>
+        <a href="/officer">Officer Dashboard</a>
+    </nav>
+</header>
+
+<section class="dashboard">
+    <h1>Municipal Officer Dashboard</h1>
+    <p>Monitor and manage citizen complaints.</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Complaints</h3>
+            <h2 id="officerTotal">0</h2>
+        </div>
+        <div class="card">
+            <h3>Pending</h3>
+            <h2 id="officerPending">0</h2>
+        </div>
+        <div class="card">
+            <h3>Resolved</h3>
+            <h2 id="officerResolved">0</h2>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard">
+    <h2>Citizen Complaint Records</h2>
+    <div id="officerReports">Loading complaints...</div>
+</section>
+
+<script src="{{ url_for('static', filename='officer.js') }}"></script>
+</body>
+</html>

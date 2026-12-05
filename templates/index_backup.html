@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CITYGUARD AI - Smart City Management</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            🏙️ CITYGUARD <span>AI</span>
+        </div>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#civic">Civic Issues</a>
+            <a href="#traffic">Traffic</a>
+            <a href="#emergency">Emergency</a>
+        </nav>
+
+        <button class="admin-btn">Admin Panel</button>
+    </header>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Building Smarter Cities<br>
+                With <span>Artificial Intelligence</span>
+            </h1>
+
+            <p>
+                An intelligent platform for civic issue detection,
+                smart traffic management and emergency response.
+            </p>
+
+            <a href="#civic" class="primary-btn">Report an Issue</a>
+
+            <a href="#emergency" class="secondary-btn">
+                Emergency Help
+            </a>
+
+        </div>
+
+    </section>
+
+    <section id="dashboard" class="dashboard">
+
+        <h2>Smart City Dashboard</h2>
+
+        <p class="subtitle">City overview and live monitoring</p>
+
+        <div class="stats">
+
+            <div class="card">
+                <h3>Total Complaints</h3>
+                <h1 id="total">128</h1>
+                <p>Reported issues</p>
+            </div>
+
+            <div class="card">
+                <h3>Resolved Issues</h3>
+                <h1 id="resolved">96</h1>
+                <p>Successfully resolved</p>
+            </div>
+
+            <div class="card">
+                <h3>Active Emergencies</h3>
+                <h1 id="emergencies">03</h1>
+                <p>Emergency alerts</p>
+            </div>
+
+            <div class="card">
+                <h3>Traffic Status</h3>
+                <h1 class="normal">Normal</h1>
+                <p>Current traffic condition</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="civic" class="modules">
+
+        <h2>City Management Services</h2>
+
+        <div class="module-container">
+
+            <div class="module-card">
+                <h3>🚧 Civic Issue Detection</h3>
+                <p>Report potholes, garbage, water leakage
+                    and damaged streetlights.</p>
+                <button onclick="showReport()">Report Issue</button>
+            </div>
+
+            <div id="traffic" class="module-card">
+                <h3>🚦 Smart Traffic Management</h3>
+                <p>Monitor traffic density and simulate
+                    congestion management.</p>
+                <button onclick="manageTraffic()">Monitor Traffic</button>
+            </div>
+
+            <div id="emergency" class="module-card">
+                <h3>🚑 Emergency Response</h3>
+                <p>Access emergency services and
+                    activate emergency priority mode.</p>
+                <button onclick="emergencyHelp()">Emergency Help</button>
+            </div>
+
+            <div class="module-card">
+                <h3>🗺️ Smart City Map</h3>
+                <p>View reported issues and important
+                    city locations.</p>
+                <button onclick="openMap()">View Map</button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <h3>CITYGUARD AI</h3>
+        <p>Making Cities Safer, Smarter and Better.</p>
+        <p>© 2026 CITYGUARD AI | Smart City Project</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CITYGUARD AI | Officer Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h2>CITYGUARD <span>AI</span></h2>
+    <nav>
+    <a href="/">Home</a>
+    <a href="/">Citizen Portal</a>
+    <a href="/officer" class="active">Officer Dashboard</a>
+    <a href="/officer-logout">Logout 🚪</a>
+</nav>
+</header>
+
+<main class="dashboard-container">
+    <div class="reset-section">
+    <button type="button" id="resetDemoButton" class="reset-btn">
+        🗑️ Reset Demo Data
+    </button>
+</div>
+
+    <section class="dashboard dashboard-hero">
+        <div>
+            <p class="dashboard-label">SMART CITY MANAGEMENT</p>
+            <h1>Municipal Officer Dashboard</h1>
+            <p>Monitor, track and manage citizen complaints in one place.</p>
+        </div>
+        <div class="live-status">
+            <span class="status-dot"></span>
+            System Online
+        </div>
+    </section>
+
+    <section class="dashboard">
+        <h2>Complaint Overview</h2>
+        <p class="section-description">Current status of citizen complaints</p>
+
+        <div class="cards">
+
+            <div class="card total-card">
+                <p>Total Complaints</p>
+                <h2 id="officerTotal">0</h2>
+                <span>All submitted reports</span>
+            </div>
+
+            <div class="card pending-card">
+                <p>Pending Complaints</p>
+                <h2 id="officerPending">0</h2>
+                <span>Awaiting action</span>
+            </div>
+
+            <div class="card resolved-card">
+                <p>Resolved Complaints</p>
+                <h2 id="officerResolved">0</h2>
+                <span>Successfully completed</span>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="dashboard reports-section">
+        <h2>Citizen Complaint Records</h2>
+        <p class="section-description">
+            View and manage reports submitted by citizens.
+        </p>
+
+        <div id="officerReports">
+            Loading complaints...
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 CITYGUARD AI | Smart City Management System</p>
+</footer>
+
+<script src="{{ url_for('static', filename='officer.js') }}"></script>
+
+</body>
+</html>

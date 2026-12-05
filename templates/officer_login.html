@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CITYGUARD AI | Officer Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .officer-login-wrapper {
+            min-height: 65vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 20px;
+        }
+
+        .officer-login-card {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            box-sizing: border-box;
+        }
+
+        .officer-login-card h2 {
+            color: #123653;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .officer-login-card label {
+            display: block;
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .officer-login-card input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        .officer-login-card input:focus {
+            outline: none;
+            border-color: #1685c5;
+            box-shadow: 0 0 0 3px rgba(22,133,197,0.12);
+        }
+
+        .officer-login-card button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #16c98b;
+            color: #082f35;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .officer-login-card button:hover {
+            background: #0eaf76;
+        }
+
+        .login-error {
+            color: #dc2626;
+            background: #fef2f2;
+            padding: 10px;
+            border-radius: 7px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🏙️ CITYGUARD <span>AI</span></h2>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/">Citizen Portal</a>
+    </nav>
+</header>
+
+<main class="officer-login-wrapper">
+
+    <section class="officer-login-card">
+
+        <h2>🔐 Municipal Officer Login</h2>
+
+        <p class="login-subtitle">
+            Authorized personnel only
+        </p>
+
+        <form action="/officer-login" method="POST">
+
+            <label for="username">Officer Username</label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter username"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <button type="submit">
+                Login to Dashboard →
+            </button>
+
+        </form>
+
+        {% if error %}
+            <p class="login-error">{{ error }}</p>
+        {% endif %}
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 CITYGUARD AI | Smart City Management System</p>
+</footer>
+
+</body>
+</html>

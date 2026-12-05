@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CITYGUARD AI | Smart City Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+
+    <style>
+        :root {
+            --navy: #102b46;
+            --blue: #0879c9;
+            --light: #f3f7fb;
+            --white: #ffffff;
+            --text: #26384a;
+            --green: #15966b;
+            --red: #dc3545;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--navy);
+            color: white;
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 span {
+            color: #38bdf8;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #102b46, #075b91);
+            color: white;
+            padding: 85px 8%;
+            text-align: left;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #dbeafe;
+            max-width: 650px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .btn-primary {
+            background: #38bdf8;
+            color: #102b46;
+        }
+
+        .btn-outline {
+            border: 1px solid white;
+            color: white;
+        }
+
+        .btn-emergency {
+            background: var(--red);
+            color: white;
+        }
+
+        .section {
+            padding: 55px 7%;
+        }
+
+        .section-title {
+            color: var(--navy);
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(15, 40, 70, 0.07);
+            border: 1px solid #e5edf5;
+        }
+
+        .stat-card h3 {
+            font-size: 15px;
+            color: #64748b;
+        }
+
+        .stat-card h2 {
+            font-size: 32px;
+            color: var(--blue);
+            margin-top: 8px;
+        }
+
+        .service-card {
+            transition: transform 0.2s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .service-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .service-link {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .report-section {
+            background: white;
+        }
+
+        #reportForm {
+            max-width: 650px;
+            background: var(--light);
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        #reportForm label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 7px;
+        }
+
+        #reportForm input[type="file"],
+        #reportForm input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: white;
+        }
+
+        #reportForm button {
+            margin-top: 12px;
+        }
+
+        #preview {
+            display: none;
+            max-width: 100%;
+            max-height: 250px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        #result {
+            margin-top: 20px;
+            max-width: 650px;
+        }
+
+        #loading {
+            margin-top: 15px;
+            color: var(--blue);
+            font-weight: bold;
+        }
+
+        .tracking-box {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            max-width: 650px;
+            box-shadow: 0 4px 15px rgba(15, 40, 70, 0.07);
+        }
+
+        .tracking-box input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            margin: 12px 0;
+        }
+
+        #trackingResult {
+            margin-top: 15px;
+        }
+
+        #reportList {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .emergency-banner {
+            background: #fff0f0;
+            border-left: 5px solid var(--red);
+            padding: 25px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .emergency-banner h3 {
+            color: #b42332;
+        }
+
+        footer {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media(max-width: 650px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero {
+                text-align: center;
+                padding: 60px 6%;
+            }
+
+            .section {
+                padding: 40px 5%;
+            }
+        }
+        .camera-options {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.camera-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #123b68;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.camera-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.camera-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+#cameraVideo {
+    width: 100%;
+    border-radius: 10px;
+    background: black;
+    margin: 15px 0;
+}
+
+.camera-box button {
+    padding: 11px 16px;
+    margin: 5px;
+    border: none;
+    border-radius: 7px;
+    background: #123b68;
+    color: white;
+    cursor: pointer;
+}
+.upload-container {
+    position: relative;
+    margin: 12px 0;
+}
+
+.upload-options {
+    display: none;
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 8px;
+    box-shadow: 0 4px 15px #0002;
+}
+
+.upload-options button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: white;
+    cursor: pointer;
+    text-align: left;
+    border-radius: 7px;
+}
+
+.upload-options button:hover {
+    background: #edf4ff;
+    /* LIVE CAMERA DESIGN */
+
+.camera-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.camera-box {
+    background: white;
+    width: 100%;
+    max-width: 550px;
+    padding: 25px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.camera-box h2 {
+    margin-bottom: 15px;
+    color: #102a43;
+}
+
+#cameraVideo {
+    width: 100%;
+    max-height: 350px;
+    background: black;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.camera-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.camera-buttons button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #123b66;
+    color: white;
+    font-weight: bold;
+}
+
+.camera-buttons button:hover {
+    opacity: 0.85;
+}
+    </style>
+</head>
+
+
+<body id="home">
+
+<header>
+    <h2>🏙️ CITYGUARD <span>AI</span></h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#services">Services</a>
+        <a href="#report">Report Issue</a>
+        <a href="#tracking">Track Complaint</a>
+        <a href="/emergency">🚨 Emergency</a>
+        <a href="/officer-login">Officer Login 🔐</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Building Smarter Cities with Artificial Intelligence</h1>
+
+        <p>
+            A unified smart city platform to identify civic problems,
+            report public issues, monitor emergencies and support
+            better urban management across India.
+        </p>
+
+        <a href="#report" class="btn btn-primary">
+            Report an Issue →
+        </a>
+
+        <a href="#tracking" class="btn btn-outline">
+            Track Complaint
+        </a>
+    </div>
+</section>
+
+<section class="section" id="dashboard">
+    <h2 class="section-title">Smart City Overview</h2>
+    <p class="section-description">
+        Real-time overview of civic complaints received by CITYGUARD AI.
+    </p>
+
+    <div class="cards">
+        <div class="card stat-card">
+            <h3>Total Reports</h3>
+            <h2 id="totalReports">0</h2>
+        </div>
+
+        <div class="card stat-card">
+            <h3>High Severity</h3>
+            <h2 id="highReports">0</h2>
+        </div>
+
+        <div class="card stat-card">
+            <h3>Resolved Issues</h3>
+            <h2 id="resolvedReports">0</h2>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="services">
+    
+    <h2 class="section-title">Our Smart Services</h2>
+    <p class="section-description">
+        Technology-driven solutions for safer and smarter communities.
+    </p>
+
+    <div class="cards">
+
+        <div class="card service-card">
+            <div class="service-icon">🤖</div>
+            <h3>AI Issue Detection</h3>
+            <p>Identify civic problems from photographs using AI analysis.</p>
+            <a href="#report" class="service-link">Explore →</a>
+        </div>
+
+        <div class="card service-card">
+            <div class="service-icon">📍</div>
+            <h3>Location Services</h3>
+            <p>Share your location when reporting public infrastructure problems.</p>
+            <a href="#report" class="service-link">Explore →</a>
+        </div>
+
+        <div class="card service-card">
+            <div class="service-icon">📋</div>
+            <h3>Complaint Tracking</h3>
+            <p>Check the progress of your submitted civic complaints.</p>
+            <a href="#tracking" class="service-link">Track Now →</a>
+        </div>
+
+        <div class="card service-card">
+            <div class="service-icon">🚨</div>
+            <h3>Emergency Help</h3>
+            <p>Access emergency assistance and national helpline information.</p>
+            <a href="/emergency" class="service-link">Get Help →</a>
+        </div>
+
+        <div class="card service-card">
+            <div class="service-icon">🏛️</div>
+            <h3>Officer Dashboard</h3>
+            <p>Authorized officers can review and manage civic reports.</p>
+            <a href="/officer-login" class="service-link">Officer Login →</a>
+        </div>
+
+        <div class="card service-card">
+            <div class="service-icon">🌐</div>
+            <h3>Public Access</h3>
+            <p>Access CITYGUARD AI from a mobile phone or computer browser.</p>
+            <a href="#home" class="service-link">Get Started →</a>
+        </div>
+        <div class="card service-card">
+    <div class="service-icon">🌱</div>
+    <h3>Responsible Citizen</h3>
+    <p>Learn how to keep your city clean, save food and water, protect nature and become a responsible citizen.</p>
+    <a href="/citizen-guidelines" class="service-link">Explore Guidelines →</a>
+</div>
+
+    </div>
+</section>
+
+<section class="section report-section" id="report">
+    <h2 class="section-title">AI-Powered Civic Issue Detection</h2>
+
+    <p class="section-description">
+        Upload a photograph of a civic problem and let AI analyze it.
+    </p>
+
+    <form id="reportForm" enctype="multipart/form-data">
+
+       <label>Upload or Capture Photo</label>
+
+<div class="upload-container">
+
+    <button type="button" id="uploadPhotoButton" class="btn">
+        📷 Upload Photo
+    </button>
+
+    <div id="uploadOptions" class="upload-options">
+
+        <button type="button" id="importFileButton">
+            🖼️ Import from Files
+        </button>
+
+        <button type="button" id="takePictureButton">
+            📸 Take Picture
+        </button>
+
+    </div>
+
+    <input
+        type="file"
+        id="issueImage"
+        name="image"
+        accept="image/*"
+        required
+        hidden
+    >
+
+    <input
+        type="file"
+        id="cameraImage"
+        accept="image/*"
+        capture="environment"
+        hidden
+    >
+
+</div>
+
+        <img id="preview" alt="Selected issue photo preview">
+
+        <label>Location</label>
+
+        <input
+            type="text"
+            id="location"
+            name="location"
+            placeholder="Enter your location"
+            autocomplete="street-address"
+        >
+
+        <button type="button" onclick="getLocation()" class="btn btn-primary">
+            📍 Detect My Location
+        </button>
+
+        <input type="hidden" id="latitude" name="latitude">
+        <input type="hidden" id="longitude" name="longitude">
+
+        <input type="hidden" id="analysisToken" name="analysis_token">
+
+        <br>
+
+        <button type="button" id="analyzeButton" class="btn btn-primary">
+            🤖 Analyze with AI
+        </button>
+
+        <button
+            type="button"
+            id="submitReportButton"
+            class="btn"
+            style="background:#15966b;color:white;display:none;"
+            disabled
+        >
+            Submit Report
+        </button>
+
+    </form>
+
+    <div id="loading" style="display:none;">
+        Analyzing image. Please wait...
+    </div>
+
+    <div id="result"></div>
+</section>
+
+<section class="section" id="tracking">
+    <h2 class="section-title">Track Your Complaint</h2>
+
+    <p class="section-description">
+        Use your complaint ID to check the latest report status.
+    </p>
+
+    <div class="tracking-box">
+        <label for="trackingId">Complaint ID</label>
+
+        <input
+            type="text"
+            id="trackingId"
+            placeholder="Example: CG-XXXXXXXX"
+        >
+
+        <button type="button" class="btn btn-primary" onclick="trackComplaint()">
+            Track Status
+        </button>
+
+        <div id="trackingResult"></div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="emergency-banner">
+        <div>
+            <h3>🚨 Need Emergency Assistance?</h3>
+            <p>Access India's unified emergency helpline and other services.</p>
+        </div>
+
+        <a href="/emergency" class="btn btn-emergency">
+            Open Emergency Centre →
+        </a>
+    </div>
+</section>
+
+<section class="section" id="reports">
+    <h2 class="section-title">Recent Civic Reports</h2>
+
+    <p class="section-description">
+        View recently submitted public issue reports.
+    </p>
+
+    <div id="reportList">
+        No reports submitted yet.
+    </div>
+</section>
+
+<footer>
+    <h3>CITYGUARD AI</h3>
+    <p>AI-Powered Smart City Management System</p>
+    <p>Detect • Report • Resolve</p>
+    <p>© 2026 CITYGUARD AI. All rights reserved.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<script>
+async function trackComplaint() {
+    const complaintId = document.getElementById("trackingId").value.trim();
+    const output = document.getElementById("trackingResult");
+
+    if (!complaintId) {
+        output.textContent = "Please enter your complaint ID.";
+        return;
+    }
+
+    output.textContent = "Searching for your complaint...";
+
+    try {
+        const response = await fetch("/api/reports");
+        const reports = await response.json();
+
+        if (!response.ok) {
+            throw new Error("Unable to retrieve reports.");
+        }
+
+        const report = reports.find(item =>
+            String(item.complaint_id || "").toLowerCase() ===
+            complaintId.toLowerCase()
+        );
+
+        if (!report) {
+            output.textContent = "Complaint ID not found. Please check and try again.";
+            return;
+        }
+
+        const details = document.createElement("div");
+        const status = document.createElement("p");
+        const issue = document.createElement("p");
+        const location = document.createElement("p");
+
+        status.textContent = "Status: " + (report.status || "Submitted");
+        issue.textContent = "Issue: " + (report.issue_type || "Not available");
+        location.textContent = "Location: " + (report.location || "Not provided");
+
+        details.append(status, issue, location);
+        output.replaceChildren(details);
+
+    } catch (error) {
+        output.textContent = error.message;
+    }
+}
+</script>
+<!-- CITYGUARD LIVE CAMERA -->
+<div id="cameraModal" class="camera-modal">
+
+    <div class="camera-box">
+
+        <h2>📸 Capture Civic Issue</h2>
+
+        <video id="cameraVideo" autoplay playsinline></video>
+
+        <canvas id="cameraCanvas" style="display:none;"></canvas>
+
+        <p id="cameraMessage">Camera is ready.</p>
+
+        <div class="camera-buttons">
+
+            <button type="button" id="capturePhotoButton">
+                📷 Capture Photo
+            </button>
+
+            <button type="button" id="closeCameraButton">
+                ✖ Close Camera
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+```

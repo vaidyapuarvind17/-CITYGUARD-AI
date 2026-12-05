@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Responsible Citizen | CITYGUARD AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f8f5;
+            color: #24352c;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #102c3b;
+            color: white;
+            padding: 22px 8%;
+        }
+
+        header h2 {
+            font-size: 25px;
+        }
+
+        header span {
+            color: #55d69e;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #123b39, #167c5a);
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .voice-panel {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            margin-bottom: 30px;
+        }
+
+        .voice-panel h2 {
+            color: #126b4c;
+            margin-bottom: 10px;
+        }
+
+        .voice-panel p {
+            margin-bottom: 18px;
+            color: #64736a;
+        }
+
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 12px 18px;
+            margin: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            opacity: 0.88;
+        }
+
+        .read-btn {
+            background: #147d55;
+            color: white;
+        }
+
+        .control-btn {
+            background: #e5eee9;
+            color: #174b37;
+        }
+
+        .guidelines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+        }
+
+        .guideline-card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            border-left: 5px solid #16865d;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .guideline-card h3 {
+            color: #126b4c;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .guideline-card ul {
+            padding-left: 20px;
+        }
+
+        .guideline-card li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .section-read {
+            background: #e3f4e9;
+            color: #126b4c;
+            margin-top: 14px;
+        }
+
+        .pledge {
+            background: #123b39;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 14px;
+            margin: 40px 0;
+        }
+
+        .pledge h2 {
+            margin-bottom: 12px;
+        }
+
+        .pledge button {
+            background: #55d69e;
+            color: #103d2d;
+            margin-top: 18px;
+        }
+
+        #pledgeMessage {
+            margin-top: 15px;
+            color: #8fffc1;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #102c3b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🌆 CITYGUARD <span>AI</span></h2>
+</header>
+
+<section class="hero">
+    <h1>🌱 Responsible Citizen</h1>
+    <p>
+        A better city begins with responsible citizens.
+        Learn simple habits to protect our environment,
+        maintain cleanliness and create a safer city.
+    </p>
+</section>
+
+<main class="container">
+
+    <section class="voice-panel">
+        <h2>🔊 Listen to Citizen Guidelines</h2>
+
+        <p>
+            Read the guidelines on screen or listen to them
+            using voice narration.
+        </p>
+
+        <button class="read-btn" id="readAll">
+            🔊 Read All Guidelines
+        </button>
+
+        <button class="control-btn" id="pauseVoice">
+            ⏸ Pause
+        </button>
+
+        <button class="control-btn" id="resumeVoice">
+            ▶ Resume
+        </button>
+
+        <button class="control-btn" id="stopVoice">
+            ⏹ Stop
+        </button>
+
+        <p id="voiceStatus" aria-live="polite">
+            Voice narration is ready.
+        </p>
+    </section>
+
+    <section class="guidelines-grid" id="guidelines">
+
+        <div class="guideline-card">
+            <h3>🧹 1. Keep Your City Clean</h3>
+            <ul>
+                <li>Never throw garbage on roads or public places.</li>
+                <li>Always use designated dustbins.</li>
+                <li>Do not spit or litter in public areas.</li>
+                <li>Keep drains free from waste.</li>
+            </ul>
+            <button class="section-read">🔊 Read This Section</button>
+        </div>
+
+        <div class="guideline-card">
+            <h3>🍚 2. Save Food</h3>
+            <ul>
+                <li>Never waste food unnecessarily.</li>
+                <li>Take only as much food as you can eat.</li>
+                <li>Store food properly.</li>
+                <li>Share surplus edible food with people in need.</li>
+                <li>Compost suitable kitchen waste.</li>
+            </ul>
+            <button class="section-read">🔊 Read This Section</button>
+        </div>
+
+        <div class="guideline-card">
+            <h3>🌳 3. Protect Trees and Green Spaces</h3>
+            <ul>
+                <li>Do not cut trees unnecessarily.</li>
+                <li>Avoid deforestation.</li>
+                <li>Plant and protect trees.</li>
+                <li>Do not damage parks and gardens.</li>
+            </ul>
+            <button class="section-read">🔊 Read This Section</button>
+        </div>
+
+        <div class="guideline-card">
+            <h3>💧 4. Save Water</h3>
+            <ul>
+                <li>Close taps when not in use.</li>
+                <li>Repair leaking pipes.</li>
+                <li>Avoid unnecessary water wastage.</li>
+                <li>Protect lakes and rivers from pollution.</li>
+                <li>Collect rainwater wherever possible.</li>
+            </ul>
+            <button class="section-read">🔊 Read This Section</button>
+        </div>
+
+        <div class="guideline-card">
+            <h3>🌍 5. Reduce Pollution</h3>
+            <ul>
+                <li>Avoid unnecessary vehicle honking.</li>
+                <li>Prefer public transport when possible.</li>
+                <li>Do not burn plastic or garbage.</li>
+                <li>Avoid unnecessary loud noises.</li>
+                <li>Maintain vehicles properly.</li>
+            </ul>
+            <button class="section-read">🔊 Read This Section</button>
+        </div>
+
+        <div class="guideline-card">
+            <h3>🚦 6. Follow Traffic Rules</h3>
+            <ul>
+                <li>Follow traffic signals and road signs.</li>
+                <li>Wear helmets and seat belts.</li>
+                <li>Never drive under the influence of alcohol.</li>
+                <li>Do not use mobile phones while driving.</li>
+                <li>Give way to emergency vehicles.</li>
+            </ul>
+            <button class="section-read">🔊 Read This Section</button>
+        </div>
+
+        <div class="guideline-card">
+            <h3>🏙️ 7. Protect Public Property</h3>
+            <ul>
+                <li>Do not damage public facilities.</li>
+                <li>Protect streetlights and traffic signals.</li>
+                <li>Do not damage bus stops or public toilets.</li>
+                <li>Keep public spaces clean.</li>
+            </ul>
+            <button class="section-read">🔊 Read This Section</button>
+        </div>
+
+        <div class="guideline-card">
+            <h3>♻️ 8. Manage Waste Properly</h3>
+            <ul>
+                <li>Avoid unnecessary single-use plastics.</li>
+                <li>Separate wet and dry waste.</li>
+                <li>Recycle suitable materials.</li>
+                <li>Dispose of batteries and e-waste safely.</li>
+                <li>Use reusable bags and bottles.</li>
+            </ul>
+            <button class="section-read">🔊 Read This Section</button>
+        </div>
+
+        <div class="guideline-card">
+            <h3>🐦 9. Protect Animals and Nature</h3>
+            <ul>
+                <li>Do not harm animals or birds.</li>
+                <li>Protect natural habitats.</li>
+                <li>Keep surroundings clean for animals.</li>
+                <li>Support animal welfare.</li>
+            </ul>
+            <button class="section-read">🔊 Read This Section</button>
+        </div>
+
+        <div class="guideline-card">
+            <h3>🏥 10. Maintain Public Hygiene</h3>
+            <ul>
+                <li>Maintain personal and community hygiene.</li>
+                <li>Prevent stagnant water collection.</li>
+                <li>Keep surroundings and drains clean.</li>
+                <li>Use public toilets responsibly.</li>
+            </ul>
+            <button class="section-read">🔊 Read This Section</button>
+        </div>
+
+        <div class="guideline-card">
+            <h3>🤝 11. Be a Good Neighbour</h3>
+            <ul>
+                <li>Respect all members of the community.</li>
+                <li>Help elderly people and persons with disabilities.</li>
+                <li>Avoid harassment and public disturbances.</li>
+                <li>Participate in community activities.</li>
+            </ul>
+            <button class="section-read">🔊 Read This Section</button>
+        </div>
+
+        <div class="guideline-card">
+            <h3>📱 12. Be a Responsible Digital Citizen</h3>
+            <ul>
+                <li>Do not spread fake news or rumours.</li>
+                <li>Report genuine civic problems.</li>
+                <li>Respect people's privacy.</li>
+                <li>Never misuse emergency helplines.</li>
+            </ul>
+            <button class="section-read">🔊 Read This Section</button>
+        </div>
+
+        <div class="guideline-card">
+            <h3>🚨 13. Act Responsibly During Emergencies</h3>
+            <ul>
+                <li>Keep emergency access routes clear.</li>
+                <li>Follow authorised emergency instructions.</li>
+                <li>Do not crowd around accidents.</li>
+                <li>Help others only when it is safe.</li>
+            </ul>
+            <button class="section-read">🔊 Read This Section</button>
+        </div>
+
+        <div class="guideline-card">
+            <h3>🔄 14. Follow the 3R Principle</h3>
+            <ul>
+                <li>Reduce unnecessary consumption.</li>
+                <li>Reuse items whenever possible.</li>
+                <li>Recycle suitable materials.</li>
+                <li>Avoid generating unnecessary waste.</li>
+            </ul>
+            <button class="section-read">🔊 Read This Section</button>
+        </div>
+
+        <div class="guideline-card">
+            <h3>🌱 15. Participate in City Development</h3>
+            <ul>
+                <li>Join neighbourhood cleanliness drives.</li>
+                <li>Encourage tree plantation.</li>
+                <li>Report damaged roads and streetlights.</li>
+                <li>Support sustainable development.</li>
+                <li>Encourage others to follow good habits.</li>
+            </ul>
+            <button class="section-read">🔊 Read This Section</button>
+        </div>
+
+    </section>
+
+    <section class="pledge">
+        <h2>🌿 Take the Green City Pledge</h2>
+
+        <p>
+            I promise to keep my city clean, save food and water,
+            protect trees, reduce pollution and respect public property.
+            I will be a responsible citizen and encourage others to do the same.
+        </p>
+
+        <button id="pledgeButton">
+            I Take the Pledge
+        </button>
+
+        <p id="pledgeMessage"></p>
+    </section>
+
+</main>
+
+<footer>
+    <p>CITYGUARD AI | Our City, Our Responsibility</p>
+    <p>A Better City Begins With Me.</p>
+</footer>
+
+<script>
+    const voiceStatus = document.getElementById("voiceStatus");
+
+    function speakText(text) {
+        if (!("speechSynthesis" in window)) {
+            voiceStatus.textContent =
+                "Voice narration is not supported in this browser.";
+            return;
+        }
+
+        window.speechSynthesis.cancel();
+
+        const speech = new SpeechSynthesisUtterance(text);
+
+        speech.lang = "en-IN";
+        speech.rate = 0.9;
+        speech.pitch = 1;
+
+        speech.onstart = function () {
+            voiceStatus.textContent = "🔊 Reading guidelines...";
+        };
+
+        speech.onend = function () {
+            voiceStatus.textContent = "Guideline narration completed.";
+        };
+
+        speech.onerror = function () {
+            voiceStatus.textContent = "Unable to play voice. Please try again.";
+        };
+
+        window.speechSynthesis.speak(speech);
+    }
+
+    function getCardText(card) {
+        const heading = card.querySelector("h3").innerText;
+        const rules = Array.from(card.querySelectorAll("li"))
+            .map(item => item.innerText)
+            .join(". ");
+
+        return heading + ". " + rules;
+    }
+
+    document.getElementById("readAll").addEventListener("click", function () {
+        const cards = document.querySelectorAll(".guideline-card");
+
+        const allText = Array.from(cards)
+            .map(card => getCardText(card))
+            .join(". ");
+
+        speakText(
+            "Welcome to CityGuard AI Responsible Citizen Guidelines. " +
+            allText +
+            ". Thank you for helping build a better city."
+        );
+    });
+
+    document.querySelectorAll(".section-read").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const card = button.closest(".guideline-card");
+            speakText(getCardText(card));
+        });
+    });
+
+    document.getElementById("pauseVoice").addEventListener("click", function () {
+        if (window.speechSynthesis.speaking) {
+            window.speechSynthesis.pause();
+            voiceStatus.textContent = "Voice paused.";
+        }
+    });
+
+    document.getElementById("resumeVoice").addEventListener("click", function () {
+        window.speechSynthesis.resume();
+        voiceStatus.textContent = "Voice resumed.";
+    });
+
+    document.getElementById("stopVoice").addEventListener("click", function () {
+        window.speechSynthesis.cancel();
+        voiceStatus.textContent = "Voice stopped.";
+    });
+
+    document.getElementById("pledgeButton").addEventListener("click", function () {
+        document.getElementById("pledgeMessage").textContent =
+            "Thank you! Let's build a cleaner and greener city together. 🌱";
+
+        this.textContent = "Pledge Accepted ✓";
+        this.disabled = true;
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,545 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f4f7fb;
+    color: #172554;
+}
+
+/* HEADER */
+
+header {
+    height: 75px;
+    background: #071a35;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    color: white;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #35d39a;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #dbeafe;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #35d39a;
+}
+
+.admin-btn {
+    background: #35d39a;
+    color: #071a35;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    padding: 60px 9%;
+    background:
+        linear-gradient(90deg, rgba(4,20,43,0.96), rgba(4,20,43,0.65)),
+        url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1600')
+        center/cover;
+    color: white;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #35d39a;
+}
+
+.hero p {
+    color: #d1d5db;
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+    padding: 14px 23px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-right: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.primary-btn {
+    background: #35d39a;
+    color: #071a35;
+}
+
+.secondary-btn {
+    border: 1px solid white;
+    color: white;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+    padding: 55px 8%;
+    text-align: center;
+}
+
+.dashboard h2,
+.modules h2 {
+    font-size: 29px;
+    color: #071a35;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-top: 10px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.card {
+    background: white;
+    padding: 28px 15px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    border-bottom: 4px solid #35d39a;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card h3 {
+    font-size: 15px;
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+.card h1 {
+    font-size: 35px;
+    color: #071a35;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.card .normal {
+    color: #16a34a;
+    font-size: 25px;
+}
+
+/* MODULES */
+
+.modules {
+    padding: 55px 8%;
+    text-align: center;
+    background: #eaf0f7;
+}
+
+.module-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.module-card {
+    background: white;
+    padding: 28px 20px;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.module-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.module-card h3 {
+    font-size: 17px;
+    margin-bottom: 16px;
+    color: #071a35;
+}
+
+.module-card p {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.7;
+    min-height: 95px;
+}
+
+.module-card button {
+    width: 100%;
+    padding: 12px;
+    background: #071a35;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.module-card button:hover {
+    background: #35a879;
+}
+
+/* FOOTER */
+
+footer {
+    background: #071a35;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    line-height: 2;
+}
+
+footer p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .stats,
+    .module-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    header {
+        height: auto;
+        padding: 20px;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    .stats,
+    .module-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}/* ===== OFFICER DASHBOARD DESIGN ===== */
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.dashboard {
+    background: #ffffff;
+    padding: 28px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.dashboard h1 {
+    color: #102a43;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.dashboard h2 {
+    color: #102a43;
+}
+
+.dashboard-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(120deg, #102a43, #087e8b);
+    color: white;
+}
+
+.dashboard-hero h1,
+.dashboard-hero p {
+    color: white;
+}
+
+.dashboard-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.live-status {
+    background: rgba(255,255,255,0.15);
+    padding: 12px 18px;
+    border-radius: 30px;
+    white-space: nowrap;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: #35e69a;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+.section-description {
+    color: #718096;
+    margin: 8px 0 22px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    padding: 25px;
+    border-radius: 14px;
+    border-left: 5px solid #087e8b;
+    background: #f7fafc;
+}
+
+.card p {
+    color: #526477;
+    font-weight: 600;
+}
+
+.card h2 {
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.card span {
+    color: #718096;
+    font-size: 13px;
+}
+
+.total-card {
+    border-left-color: #087e8b;
+}
+
+.pending-card {
+    border-left-color: #e6a23c;
+}
+
+.resolved-card {
+    border-left-color: #25a56a;
+}
+
+.reports-section {
+    min-height: 150px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #718096;
+}
+
+@media (max-width: 700px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+}
+/* ===== OFFICER LOGIN DESIGN ===== */
+
+.officer-login-card {
+    max-width: 450px;
+    margin: 70px auto;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+    text-align: center;
+}
+
+.officer-login-card h2 {
+    color: #102a43;
+    margin-bottom: 12px;
+}
+
+.officer-login-card p {
+    color: #718096;
+    margin-bottom: 25px;
+}
+
+.officer-login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: left;
+}
+
+.officer-login-card label {
+    font-weight: 600;
+    color: #102a43;
+}
+
+.officer-login-card input {
+    padding: 13px;
+    border: 1px solid #cbd5e0;
+    border-radius: 8px;
+    font-size: 15px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.officer-login-card input:focus {
+    outline: 2px solid #087e8b;
+    border-color: #087e8b;
+}
+
+.officer-login-card button {
+    margin-top: 12px;
+    cursor: pointer;
+}/* ===== CITYGUARD AI MAIN HEADER ===== */
+
+header {
+    background: linear-gradient(120deg, #102a43, #087e8b);
+    color: white;
+    padding: 18px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+
+header h2 {
+    color: white;
+    margin: 0;
+    font-size: 25px;
+}
+
+header h2 span {
+    color: #35e69a;
+}
+
+header nav {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+header nav a:hover {
+    color: #35e69a;
+}/* Officer Login Navigation Button */
+
+header nav a[href="/officer-login"] {
+    background: #35e69a;
+    color: #102a43;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+header nav a[href="/officer-login"]:hover {
+    background: white;
+    color: #102a43;
+}
+/* Reset Demo Button */
+
+.reset-section {
+    text-align: right;
+    margin: 20px 0;
+}
+
+.reset-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.reset-btn:hover {
+    background: #b02a37;
+}

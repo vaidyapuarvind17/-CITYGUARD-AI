@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Help Centre | CITYGUARD AI</title>
+#emergencyGrid {
+    display: none;
+}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #102b46;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 span {
+            color: #38bdf8;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        .hero h1 {
+            color: #102b46;
+            margin-bottom: 10px;
+        }
+
+        .main-emergency {
+            background: #dc2626;
+            color: white;
+            max-width: 650px;
+            margin: 10px auto 30px;
+            padding: 25px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .main-emergency h2 {
+            margin-bottom: 10px;
+        }
+
+        .main-emergency a {
+            display: inline-block;
+            background: white;
+            color: #dc2626;
+            padding: 12px 35px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        .search-box {
+            display: block;
+            width: 90%;
+            max-width: 600px;
+            padding: 14px;
+            margin: 0 auto 30px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+            padding-bottom: 40px;
+        }
+
+        .container h2 {
+            margin-bottom: 20px;
+        }
+
+        .emergency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border-left: 5px solid #0284c7;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: #102b46;
+        }
+
+        .contact {
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .contact:last-child {
+            border-bottom: none;
+        }
+
+        .contact strong {
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        .call {
+            display: inline-block;
+            background: #0284c7;
+            color: white;
+            padding: 7px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .note {
+            background: #e0f2fe;
+            padding: 15px;
+            margin-top: 25px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #102b46;
+            color: white;
+            text-align: center;
+            padding: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🏙️ CITYGUARD <span>AI</span></h2>
+    <a href="/">← Back to Home</a>
+</header>
+
+<div class="note">
+    <strong>Important:</strong> For immediate threats to life or safety anywhere in India, call 112. Other emergency helplines may have specific service coverage and jurisdiction.
+</div>
+
+<section class="main-emergency">
+    <h2>⚠️ MAIN EMERGENCY NUMBER</h2>
+    <p>For immediate danger, accidents, fire, medical emergencies and urgent assistance.</p>
+    <a href="tel:112">📞 CALL 112</a>
+    <p style="margin-top:12px;">Available 24 hours • Free emergency assistance</p>
+</section>
+
+<input
+    type="text"
+    id="search"
+    class="search-box"
+    placeholder="🔍 Search emergency services..."
+>
+
+<main class="container">
+    <h2>🇮🇳 National Emergency Contacts</h2>
+
+<div class="emergency-grid">
+
+    <div class="card">
+        <h3>🚨 Main Emergency</h3>
+        <div class="contact">
+            <strong>All-in-One Emergency: 112</strong>
+            <a class="call" href="tel:112">Call Now</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>👮 Police, Fire & Medical</h3>
+        <div class="contact">
+            <strong>Police: 100</strong>
+            <a class="call" href="tel:100">Call Now</a>
+        </div>
+        <div class="contact">
+            <strong>Fire: 101</strong>
+            <a class="call" href="tel:101">Call Now</a>
+        </div>
+        <div class="contact">
+            <strong>Ambulance: 102</strong>
+            <a class="call" href="tel:102">Call Now</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>🛡️ Safety & Protection</h3>
+        <div class="contact">
+            <strong>Women Helpline: 181</strong>
+            <a class="call" href="tel:181">Call Now</a>
+        </div>
+        <div class="contact">
+            <strong>Child Helpline: 1098</strong>
+            <a class="call" href="tel:1098">Call Now</a>
+        </div>
+        <div class="contact">
+            <strong>Senior Citizen Helpline: 14567</strong>
+            <a class="call" href="tel:14567">Call Now</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>💻 Cybercrime & Fraud</h3>
+        <div class="contact">
+            <strong>Cybercrime: 1930</strong>
+            <a class="call" href="tel:1930">Call Now</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>🌊 Disaster & Accidents</h3>
+        <div class="contact">
+            <strong>Natural Disaster Assistance: 1070</strong>
+            <a class="call" href="tel:1070">Call Now</a>
+        </div>
+        <div class="contact">
+            <strong>Road Accident Helpline: 1073</strong>
+            <a class="call" href="tel:1073">Call Now</a>
+        </div>
+        <div class="contact">
+            <strong>National Highway Assistance: 1033</strong>
+            <a class="call" href="tel:1033">Call Now</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>🚆 Travel & Other Services</h3>
+        <div class="contact">
+            <strong>Railway Assistance: 139</strong>
+            <a class="call" href="tel:139">Call Now</a>
+        </div>
+        <div class="contact">
+            <strong>Tourist Helpline: 1363</strong>
+            <a class="call" href="tel:1363">Call Now</a>
+        </div>
+        <div class="contact">
+            <strong>LPG Gas Leakage: 1906</strong>
+            <a class="call" href="tel:1906">Call Now</a>
+        </div>
+        <div class="contact">
+            <strong>Consumer Helpline: 1915</strong>
+            <a class="call" href="tel:1915">Call Now</a>
+        </div>
+        <div class="contact">
+            <strong>Narcotics Helpline: 1933</strong>
+            <a class="call" href="tel:1933">Call Now</a>
+        </div>
+    </div>
+
+</div>
+
+<h2 style="margin-top:35px;">📍 State & City-Specific Emergency Contacts</h2>
+<div class="card" style="margin-bottom:20px;">
+    <h3>📍 Select Your State or Union Territory</h3>
+
+    <select id="stateSelect" class="search-box" style="width:100%; margin:10px 0;">
+        <option value="">Select State / Union Territory</option>
+        <option>Andhra Pradesh</option>
+        <option>Arunachal Pradesh</option>
+        <option>Assam</option>
+        <option>Bihar</option>
+        <option>Chhattisgarh</option>
+        <option>Goa</option>
+        <option>Gujarat</option>
+        <option>Haryana</option>
+        <option>Himachal Pradesh</option>
+        <option>Jharkhand</option>
+        <option>Karnataka</option>
+        <option>Kerala</option>
+        <option>Madhya Pradesh</option>
+        <option>Maharashtra</option>
+        <option>Manipur</option>
+        <option>Meghalaya</option>
+        <option>Mizoram</option>
+        <option>Nagaland</option>
+        <option>Odisha</option>
+        <option>Punjab</option>
+        <option>Rajasthan</option>
+        <option>Sikkim</option>
+        <option>Tamil Nadu</option>
+        <option>Telangana</option>
+        <option>Tripura</option>
+        <option>Uttar Pradesh</option>
+        <option>Uttarakhand</option>
+        <option>West Bengal</option>
+        <option>Andaman and Nicobar Islands</option>
+        <option>Chandigarh</option>
+        <option>Dadra and Nagar Haveli and Daman and Diu</option>
+        <option>Delhi</option>
+        <option>Jammu and Kashmir</option>
+        <option>Ladakh</option>
+        <option>Lakshadweep</option>
+        <option>Puducherry</option>
+    </select>
+
+    <p id="stateMessage">
+        Select your state to view regional emergency information.
+    </p>
+</div>
+    <div class="emergency-grid" id="emergencyGrid">
+
+        <div class="card">
+            <h3>👮 Police & Security</h3>
+            <div class="contact">
+                <strong>Main Emergency: 112</strong>
+                <a class="call" href="tel:112">Call Now</a>
+            </div>
+            <div class="contact">
+                <strong>Police Helpline: 100</strong>
+                <a class="call" href="tel:100">Call Now</a>
+            </div>
+            <div class="contact">
+                <strong>Crime Stopper: 1090</strong>
+                <a class="call" href="tel:1090">Call Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🚑 Medical & Ambulance</h3>
+            <div class="contact">
+                <strong>Main Ambulance: 108</strong>
+                <a class="call" href="tel:108">Call Now</a>
+            </div>
+            <div class="contact">
+                <strong>Medical Assistance: 102</strong>
+                <a class="call" href="tel:102">Call Now</a>
+            </div>
+            <div class="contact">
+                <strong>Emergency Police Support: 112</strong>
+                <a class="call" href="tel:112">Call Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🔥 Fire & Rescue</h3>
+            <div class="contact">
+                <strong>Main Fire Service: 101</strong>
+                <a class="call" href="tel:101">Call Now</a>
+            </div>
+            <div class="contact">
+                <strong>Integrated Emergency: 112</strong>
+                <a class="call" href="tel:112">Call Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🌊 Flood & Natural Disasters</h3>
+            <div class="contact">
+                <strong>Main Disaster Control: 1070</strong>
+                <a class="call" href="tel:1070">Call Now</a>
+            </div>
+            <div class="contact">
+                <strong>Hyderabad District Disaster Helpline: 1077</strong>
+                <a class="call" href="tel:1077">Call Now</a>
+            </div>
+            <div class="contact">
+                <strong>Immediate Emergency: 112</strong>
+                <a class="call" href="tel:112">Call Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🚦 Traffic & Road Accidents</h3>
+            <div class="contact">
+                <strong>Hyderabad Traffic Helpline: 9010203626</strong>
+                <a class="call" href="tel:9010203626">Call Now</a>
+            </div>
+            <div class="contact">
+                <strong>Traffic Control: 8712660600</strong>
+                <a class="call" href="tel:8712660600">Call Now</a>
+            </div>
+            <div class="contact">
+                <strong>National Highway Helpline: 1033</strong>
+                <a class="call" href="tel:1033">Call Now</a>
+            </div>
+            <div class="contact">
+                <strong>Road Accident Emergency: 108 / 112</strong>
+                <a class="call" href="tel:108">Call Ambulance</a>
+                <a class="call" href="tel:112">Call Emergency</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>⚡ Electricity & Public Infrastructure</h3>
+            <div class="contact">
+                <strong>Electricity Complaints: 1912</strong>
+                <a class="call" href="tel:1912">Call Now</a>
+            </div>
+            <div class="contact">
+                <strong>GHMC Municipal Services: 040-21111111</strong>
+                <a class="call" href="tel:04021111111">Call Now</a>
+            </div>
+            <div class="contact">
+                <strong>Immediate Life-threatening Danger: 112</strong>
+                <a class="call" href="tel:112">Call Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>👩 Women Safety</h3>
+            <div class="contact">
+                <strong>Women Helpline: 181</strong>
+                <a class="call" href="tel:181">Call Now</a>
+            </div>
+            <div class="contact">
+                <strong>Police Emergency: 112</strong>
+                <a class="call" href="tel:112">Call Now</a>
+            </div>
+            <div class="contact">
+                <strong>Women Police Support: 1091</strong>
+                <a class="call" href="tel:1091">Call Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🧒 Child Protection</h3>
+            <div class="contact">
+                <strong>Child Helpline: 1098</strong>
+                <a class="call" href="tel:1098">Call Now</a>
+            </div>
+            <div class="contact">
+                <strong>Police Emergency: 112</strong>
+                <a class="call" href="tel:112">Call Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>💻 Cybercrime & Online Fraud</h3>
+            <div class="contact">
+                <strong>National Cybercrime Helpline: 1930</strong>
+                <a class="call" href="tel:1930">Call Now</a>
+            </div>
+            <div class="contact">
+                <strong>Hyderabad Cyber Crime Cell: 8712660803</strong>
+                <a class="call" href="tel:8712660803">Call Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🚆 Railway Assistance</h3>
+            <div class="contact">
+                <strong>Railway Enquiry: 139</strong>
+                <a class="call" href="tel:139">Call Now</a>
+            </div>
+            <div class="contact">
+                <strong>Immediate Emergency: 112</strong>
+                <a class="call" href="tel:112">Call Now</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="note">
+        <strong>Important:</strong> 
+        For immediate threats to life or safety, call 112. Department-specific numbers
+        may depend on your location and service jurisdiction. Confirm local availability.
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 CITYGUARD AI | Smart City Management System</p>
+</footer>
+
+<script>
+    const search = document.getElementById("search");
+    const cards = document.querySelectorAll(".card");
+
+    search.addEventListener("input", function () {
+        const value = this.value.toLowerCase();
+
+        cards.forEach(card => {
+            card.style.display = card.innerText.toLowerCase().includes(value)
+                ? "block"
+                : "none";
+        });
+    });
+    const stateSelect = document.getElementById("stateSelect");
+const stateMessage = document.getElementById("stateMessage");
+
+stateSelect.addEventListener("change", function () {
+    const selectedState = this.value;
+
+    if (selectedState) {
+        stateMessage.innerHTML = `
+            <strong>Selected Location:</strong> ${selectedState}<br><br>
+            <strong>National Emergency Support:</strong> 112<br>
+            For immediate danger, call 112.<br>
+            State-specific department contacts will be displayed
+            after their official details are verified.
+        `;
+    } else {
+        stateMessage.textContent =
+            "Select your state to view regional emergency information.";
+    }
+});
+</script>
+
+</body>
+</html>
